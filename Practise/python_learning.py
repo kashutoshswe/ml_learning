@@ -23,7 +23,7 @@ print(even_numbers)
 def calculate_mean(data):
     return sum(data)/len(data)
 
-def normalize_data_z_normalization(data):
+def normalize_data_z_score(data):
     mean = calculate_mean(data)
     variance = sum([(x-mean)**2 for x in data])/(len(data))
     standard_deviation_value = math.sqrt(variance)
@@ -31,7 +31,7 @@ def normalize_data_z_normalization(data):
 
 sample_data = [10, 20, 30, 40, 50]
 print("Mean = {}", calculate_mean(sample_data))
-print("Normalized Data {}", normalize_data_z_normalization(sample_data))
+print("Normalized Data {}", normalize_data_z_score(sample_data))
 
 import numpy as np
 print("Numpy for Data Manipulation")
@@ -84,6 +84,31 @@ plt.grid(True)
 
 plt.tight_layout()
 plt.show()
+
+#Data Manipulations using Pandas
+import pandas as pd
+print(" Pandas for Data Analysis ")
+
+# Create sample dataset
+data = {
+    'name': ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve'],
+    'age': [25, 30, 35, 28, 32],
+    'salary': [50000, 60000, 70000, 55000, 65000],
+    'department': ['IT', 'Finance', 'IT', 'HR', 'Finance']
+}
+
+df = pd.DataFrame(data)
+print("Original DataFrame:")
+print(df)
+
+print("Shape = ", df.shape)
+print("Statistics ", df.describe().transpose())
+
+# Data manipulation
+df['salary_normalized'] = (df['salary'] - df['salary'].mean()) / df['salary'].std()
+dept_avg_salary = df.groupby('department')['salary'].mean()
+
+print(f"\nAverage salary by department:\n{dept_avg_salary}")
 
 
 
