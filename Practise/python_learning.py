@@ -109,24 +109,3 @@ df['salary_normalized'] = (df['salary'] - df['salary'].mean()) / df['salary'].st
 dept_avg_salary = df.groupby('department')['salary'].mean()
 
 print(f"\nAverage salary by department:\n{dept_avg_salary}")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,6 +1,4 @@
 import numpy as np
-from PIL import Image
-import os
 from tensorflow.keras.layers import Dense, Input, Flatten
 from tensorflow.keras.models import Model
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
